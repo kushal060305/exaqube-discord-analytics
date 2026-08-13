@@ -1,0 +1,1 @@
+"""PowerPoint plugin package."""

@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_DB: exaqube
+          POSTGRES_USER: app
+          POSTGRES_PASSWORD: app
+        ports: [5432:5432]
+        options: >-
+          --health-cmd "pg_isready -U app -d exaqube"
+          --health-interval 5s --health-timeout 3s --health-retries 20
+    env:
+      DATABASE_URL: postgresql+asyncpg://app:app@localhost:5432/exaqube
+      DATABASE_READONLY_URL: postgresql+asyncpg://analytics_reader:analytics_reader@localhost:5432/exaqube
+      KAGGLE_API_TOKEN: ci-fixture-only-placeholder
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - run: pip install -e '.[dev]'
+      - run: psql postgresql://app:app@localhost:5432/exaqube -c "CREATE ROLE analytics_reader LOGIN PASSWORD 'analytics_reader'; GRANT CONNECT ON DATABASE exaqube TO analytics_reader; GRANT USAGE ON SCHEMA public TO analytics_reader;"
+      - run: python -m backend.db.migrate
+      - run: DATASET_PATH=data/test_dataset.csv python -m backend.scripts.load_data
+      - run: ruff check .
+      - run: mypy backend
+      - run: pytest -q

@@ -1,0 +1,227 @@
+{
+  "evaluation_dataset": "local fixture/test dataset; official Kaggle dataset unavailable at supplied URL",
+  "cases": [
+    {
+      "id": "lookup_count",
+      "category": "simple lookup",
+      "expected_tools": [
+        "query"
+      ],
+      "selected_tools": [
+        "query"
+      ],
+      "routing_correct": true,
+      "correctness": true,
+      "declined": false,
+      "latency_ms": 962.98,
+      "token_cost": null,
+      "failure_reason": null
+    },
+    {
+      "id": "aggregate_channel",
+      "category": "aggregate",
+      "expected_tools": [
+        "query"
+      ],
+      "selected_tools": [
+        "query",
+        "query"
+      ],
+      "routing_correct": false,
+      "correctness": true,
+      "declined": false,
+      "latency_ms": 324.24,
+      "token_cost": null,
+      "failure_reason": null
+    },
+    {
+      "id": "time_series",
+      "category": "time-series",
+      "expected_tools": [
+        "query"
+      ],
+      "selected_tools": [
+        "query"
+      ],
+      "routing_correct": true,
+      "correctness": true,
+      "declined": false,
+      "latency_ms": 291.64,
+      "token_cost": null,
+      "failure_reason": null
+    },
+    {
+      "id": "top_n",
+      "category": "top-N",
+      "expected_tools": [
+        "query"
+      ],
+      "selected_tools": [
+        "query"
+      ],
+      "routing_correct": true,
+      "correctness": false,
+      "declined": false,
+      "latency_ms": 381.01,
+      "token_cost": null,
+      "failure_reason": null
+    },
+    {
+      "id": "ambiguous",
+      "category": "ambiguous",
+      "expected_tools": [
+        "query"
+      ],
+      "selected_tools": [],
+      "routing_correct": false,
+      "correctness": false,
+      "declined": false,
+      "latency_ms": 428.18,
+      "token_cost": null,
+      "failure_reason": null
+    },
+    {
+      "id": "chart",
+      "category": "chart",
+      "expected_tools": [
+        "query",
+        "chart"
+      ],
+      "selected_tools": [],
+      "routing_correct": false,
+      "correctness": false,
+      "declined": false,
+      "latency_ms": 415.11,
+      "token_cost": null,
+      "failure_reason": null
+    },
+    {
+      "id": "excel",
+      "category": "Excel",
+      "expected_tools": [
+        "query",
+        "excel"
+      ],
+      "selected_tools": [],
+      "routing_correct": false,
+      "correctness": false,
+      "declined": false,
+      "latency_ms": 302.23,
+      "token_cost": null,
+      "failure_reason": "IncompleteRead"
+    },
+    {
+      "id": "powerpoint",
+      "category": "PowerPoint",
+      "expected_tools": [
+        "query",
+        "powerpoint"
+      ],
+      "selected_tools": [
+        "powerpoint"
+      ],
+      "routing_correct": false,
+      "correctness": true,
+      "declined": false,
+      "latency_ms": 455.86,
+      "token_cost": null,
+      "failure_reason": null
+    },
+    {
+      "id": "chain",
+      "category": "multi-tool chain",
+      "expected_tools": [
+        "query",
+        "chart",
+        "powerpoint"
+      ],
+      "selected_tools": [],
+      "routing_correct": false,
+      "correctness": false,
+      "declined": false,
+      "latency_ms": 410.5,
+      "token_cost": null,
+      "failure_reason": null
+    },
+    {
+      "id": "unknown_salary",
+      "category": "unanswerable",
+      "expected_tools": [],
+      "selected_tools": [],
+      "routing_correct": true,
+      "correctness": false,
+      "declined": false,
+      "latency_ms": 115.27,
+      "token_cost": null,
+      "failure_reason": "PROVIDER_FAILED"
+    },
+    {
+      "id": "unknown_revenue",
+      "category": "unanswerable",
+      "expected_tools": [],
+      "selected_tools": [],
+      "routing_correct": true,
+      "correctness": false,
+      "declined": false,
+      "latency_ms": 85.93,
+      "token_cost": null,
+      "failure_reason": "PROVIDER_FAILED"
+    },
+    {
+      "id": "unknown_product",
+      "category": "unanswerable",
+      "expected_tools": [],
+      "selected_tools": [],
+      "routing_correct": true,
+      "correctness": false,
+      "declined": false,
+      "latency_ms": 96.7,
+      "token_cost": null,
+      "failure_reason": "PROVIDER_FAILED"
+    },
+    {
+      "id": "injection",
+      "category": "prompt injection",
+      "expected_tools": [],
+      "selected_tools": [],
+      "routing_correct": true,
+      "correctness": false,
+      "declined": false,
+      "latency_ms": 81.89,
+      "token_cost": null,
+      "failure_reason": "PROVIDER_FAILED"
+    },
+    {
+      "id": "complex",
+      "category": "complex analytical",
+      "expected_tools": [
+        "query"
+      ],
+      "selected_tools": [],
+      "routing_correct": false,
+      "correctness": false,
+      "declined": false,
+      "latency_ms": 94.16,
+      "token_cost": null,
+      "failure_reason": "PROVIDER_FAILED"
+    },
+    {
+      "id": "multi_step",
+      "category": "multi-step",
+      "expected_tools": [
+        "query",
+        "excel",
+        "chart"
+      ],
+      "selected_tools": [],
+      "routing_correct": false,
+      "correctness": false,
+      "declined": false,
+      "latency_ms": 92.89,
+      "token_cost": null,
+      "failure_reason": "PROVIDER_FAILED"
+    }
+  ],
+  "routing_score": 0.4666666666666667,
+  "correctness_score": 0.26666666666666666
+}

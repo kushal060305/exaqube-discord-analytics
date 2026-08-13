@@ -1,0 +1,1 @@
+"""Chart plugin package."""
